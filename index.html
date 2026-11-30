@@ -230,6 +230,9 @@ html.reveal-on [data-reveal].seen{opacity:1;transform:none}
 .mailshow .addr{font-weight:600}
 .mailshow .copy{margin-left:8px;border:1px solid #DFE2EA;background:#fff;color:#1B2A4E;border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
 @media (max-width:640px){.hero .ctas{flex-direction:column;align-items:stretch;gap:8px}.hero .ctas .playbtn{align-self:center}}
+.pods{grid-template-columns:repeat(2,1fr)}
+a.card.pod{text-decoration:none;color:inherit;display:block}
+@media (max-width:640px){.pods{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -407,7 +410,11 @@ html.reveal-on [data-reveal].seen{opacity:1;transform:none}
 <section id="podcasts">
   <div class="wrap">
     <div class="head"><h2 class="h2">Featured conversations</h2></div>
-    <div class="grid3">
+    <div class="grid3 pods">
+      <a class="card pod" href="https://www.youtube.com/watch?v=aY7ZzusXd1E" target="_blank" rel="noopener">
+        <div class="thumb"><img src="img/pods/lean-marketing-allan-dib.jpg" alt="How to become a person of influence, with Allan Dib" loading="lazy"></div>
+        <h3>Lean Marketing with Allan Dib</h3>
+      </a>
       <div class="card pod">
         <div class="thumb"><img src="img/pods/business-addicts.jpg" alt="Business Addicts podcast artwork" loading="lazy"></div>
         <h3>Business Addicts</h3>
