@@ -401,7 +401,6 @@ footer{padding:32px 0 48px;text-align:center;font-size:15.5px}
       <img src="img/life/life-02.jpg" alt="Glen Carlson with family and friends">
       <img src="img/life/life-03.jpg" alt="Glen Carlson with family and friends">
       <img src="img/life/life-04.jpg" alt="Glen Carlson with family and friends">
-      <img src="img/life/life-05.jpg" alt="Glen Carlson with family and friends">
       <img src="img/life/life-06.jpg" alt="Glen Carlson with family and friends">
       <img src="img/life/life-07.jpg" alt="Glen Carlson with family and friends">
       <img src="img/life/life-08.jpg" alt="Glen Carlson with family and friends">
@@ -437,7 +436,6 @@ footer{padding:32px 0 48px;text-align:center;font-size:15.5px}
       <img class="dup" src="img/life/life-02.jpg" alt="" aria-hidden="true">
       <img class="dup" src="img/life/life-03.jpg" alt="" aria-hidden="true">
       <img class="dup" src="img/life/life-04.jpg" alt="" aria-hidden="true">
-      <img class="dup" src="img/life/life-05.jpg" alt="" aria-hidden="true">
       <img class="dup" src="img/life/life-06.jpg" alt="" aria-hidden="true">
       <img class="dup" src="img/life/life-07.jpg" alt="" aria-hidden="true">
       <img class="dup" src="img/life/life-08.jpg" alt="" aria-hidden="true">
@@ -478,7 +476,7 @@ footer{padding:32px 0 48px;text-align:center;font-size:15.5px}
     <div class="contact">
       <h2 class="h2">Get Glen on your show</h2>
       <p>Podcasts, stages and workshops. Send the date, the audience and the topic.</p>
-      <a class="btn btn-spark" href="mailto:glen@dent.global?subject=Podcast%20or%20speaking%20invitation">Email Glen</a>
+      <a class="btn btn-spark" id="mailbtn" href="#contact" data-u="glen" data-d="dent.global">Email Glen</a>
     </div>
   </div>
 </section>
@@ -486,5 +484,6 @@ footer{padding:32px 0 48px;text-align:center;font-size:15.5px}
 
 <footer>© 2026 Glen Carlson · Dent Global</footer>
 
+<script>(function(){var b=document.getElementById("mailbtn");if(!b)return;b.addEventListener("click",function(e){e.preventDefault();location.href="mai"+"lto:"+b.dataset.u+"@"+b.dataset.d+"?subject=Podcast%20or%20speaking%20invitation";});})();</script>
 </body>
 </html>
