@@ -584,5 +584,6 @@ var groups=new Map();
 var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var e=en.target,p=e.parentElement,n=groups.get(p)||0;groups.set(p,n+1);e.style.transitionDelay=Math.min(n,5)*80+'ms';e.classList.add('seen');io.unobserve(e);setTimeout(function(){groups.set(p,0);},600);});},{rootMargin:'0px 0px -8% 0px'});
 els.forEach(function(e){if(e.hasAttribute('data-reveal'))io.observe(e);});
 })();</script>
+<script>(function(){var b=document.querySelector(".brand");if(!b)return;b.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});if(location.hash)history.replaceState(null,"",location.pathname+location.search);});})();</script>
 </body>
 </html>
