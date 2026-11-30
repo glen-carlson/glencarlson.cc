@@ -265,6 +265,11 @@ color:#fff;font-size:12px;font-weight:600;letter-spacing:.02em;text-shadow:0 1px
 @media (max-width:640px){.askai{font-size:11px;letter-spacing:.08em;gap:6px}}
 .askbtn{display:inline-flex;align-items:center;gap:8px}
 .askbtn:hover .ai-ico path{fill:#fff}
+.contact-split{flex-direction:row;align-items:stretch;gap:0;padding:0;overflow:hidden;text-align:left}
+.contact-photo{flex:0 0 46%;min-height:420px}
+.contact-photo img{width:100%;height:100%;object-fit:cover;object-position:35% 40%;display:block;filter:saturate(1.12) contrast(1.05)}
+.contact-copy{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;padding:48px 48px}
+@media (max-width:800px){.contact-split{flex-direction:column}.contact-photo{flex:none;min-height:0;aspect-ratio:4/3}.contact-copy{align-items:center;text-align:center;padding:36px 20px 44px}}
 </style>
 </head>
 <body>
@@ -640,11 +645,14 @@ color:#fff;font-size:12px;font-weight:600;letter-spacing:.02em;text-shadow:0 1px
 
 <section id="contact">
   <div class="wrap">
-    <div class="contact">
+    <div class="contact contact-split">
+      <div class="contact-photo"><img src="img/studio.jpg" alt="Glen Carlson in a recording studio" loading="lazy"></div>
+      <div class="contact-copy">
       <h2 class="h2">Get Glen on your show</h2>
       <p>Podcasts, stages and workshops. Send the date, the audience and the topic.</p>
       <a class="btn btn-spark" id="mailbtn" href="#contact" data-u="glen" data-d="dent.global">Email Glen</a>
       <p class="mailshow" id="mailshow" hidden><span class="addr"></span> <button type="button" class="copy">Copy</button></p>
+      </div>
     </div>
   </div>
 </section>
