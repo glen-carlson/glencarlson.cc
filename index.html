@@ -231,8 +231,9 @@ html.reveal-on [data-reveal].seen{opacity:1;transform:none}
 .mailshow .copy{margin-left:8px;border:1px solid #DFE2EA;background:#fff;color:#1B2A4E;border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
 @media (max-width:640px){.hero .ctas{flex-direction:column;align-items:stretch;gap:8px}.hero .ctas .playbtn{align-self:center}}
 .pods{grid-template-columns:repeat(2,1fr)}
+.pods > :last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}
 a.card.pod{text-decoration:none;color:inherit;display:block}
-@media (max-width:640px){.pods{grid-template-columns:1fr}}
+@media (max-width:640px){.pods{grid-template-columns:1fr}.pods > :last-child:nth-child(odd){width:auto;justify-self:stretch}}
 </style>
 </head>
 <body>
@@ -413,7 +414,7 @@ a.card.pod{text-decoration:none;color:inherit;display:block}
     <div class="grid3 pods">
       <a class="card pod" href="https://www.youtube.com/watch?v=BY0EFr27rt0" target="_blank" rel="noopener">
         <div class="thumb"><img src="img/pods/yt-BY0EFr27rt0.jpg" alt="How To Make A Dent In The Universe | Glen Carlson | TRH 30" loading="lazy"></div>
-        <h3>Monty Hooke</h3>
+        <h3>The Rabbit Hole with Monty Hooke</h3>
       </a>
       <a class="card pod" href="https://www.youtube.com/watch?v=aY7ZzusXd1E" target="_blank" rel="noopener">
         <div class="thumb"><img src="img/pods/lean-marketing-allan-dib.jpg" alt="How to become a person of influence, with Allan Dib" loading="lazy"></div>
