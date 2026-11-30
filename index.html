@@ -238,7 +238,7 @@ html.reveal-on [data-reveal].seen{opacity:1;transform:none}
 .mailshow{margin-top:16px;font-size:15.5px;color:#1B2A4E}
 .mailshow .addr{font-weight:600}
 .mailshow .copy{margin-left:8px;border:1px solid #DFE2EA;background:#fff;color:#1B2A4E;border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
-@media (max-width:640px){.hero .ctas{flex-direction:column;align-items:stretch;gap:8px}.hero .ctas .playbtn{align-self:center}}
+@media (max-width:640px){.hero .ctas{flex-direction:column;align-items:stretch;gap:2px}.hero .ctas .playbtn{align-self:center}}
 .pods{grid-template-columns:repeat(2,1fr)}
 .pods > :last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}
 a.card.pod{text-decoration:none;color:inherit;display:block}
@@ -260,6 +260,8 @@ color:#fff;font-size:12px;font-weight:600;letter-spacing:.02em;text-shadow:0 1px
 .pin svg{width:12px;height:12px;fill:#fff;flex:none}
 .pin-tr{top:12px;right:12px}.pin-tl{top:12px;left:12px}.pin-bl{bottom:12px;left:12px}.pin-br{bottom:12px;right:12px}
 @media (max-width:640px){.pin{font-size:11px;padding:5px 9px 5px 7px}}
+.asklink{text-decoration:none}
+.askline{margin-top:16px;display:flex;justify-content:center}
 </style>
 </head>
 <body>
@@ -289,6 +291,7 @@ color:#fff;font-size:12px;font-weight:600;letter-spacing:.02em;text-shadow:0 1px
       <div class="ctas">
         <a class="btn btn-spark" href="#contact">Book Glen to speak</a>
         <button class="playbtn" type="button" id="reelbtn"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span>Watch the reel</span></button>
+        <a class="playbtn asklink" href="https://www.google.com/search?udm=50&amp;q=Should+I+book+Glen+Carlson%2C+co-founder+of+Dent+Global%2C+to+speak+at+my+event+or+on+my+podcast%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z" fill="currentColor"/></svg><span>Ask Google about Glen</span></a>
       </div>
     </div>
     <div class="hero-photo"><img src="img/hero.jpg" alt="Portrait of Glen Carlson" width="1100" height="1748"></div>
@@ -637,6 +640,7 @@ color:#fff;font-size:12px;font-weight:600;letter-spacing:.02em;text-shadow:0 1px
       <h2 class="h2">Get Glen on your show</h2>
       <p>Podcasts, stages and workshops. Send the date, the audience and the topic.</p>
       <a class="btn btn-spark" id="mailbtn" href="#contact" data-u="glen" data-d="dent.global">Email Glen</a>
+      <p class="askline"><a class="playbtn asklink" href="https://www.google.com/search?udm=50&amp;q=Should+I+book+Glen+Carlson%2C+co-founder+of+Dent+Global%2C+to+speak+at+my+event+or+on+my+podcast%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z" fill="currentColor"/></svg><span>Ask Google about Glen</span></a></p>
       <p class="mailshow" id="mailshow" hidden><span class="addr"></span> <button type="button" class="copy">Copy</button></p>
     </div>
   </div>
