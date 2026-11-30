@@ -234,6 +234,12 @@ html.reveal-on [data-reveal].seen{opacity:1;transform:none}
 .pods > :last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}
 a.card.pod{text-decoration:none;color:inherit;display:block}
 @media (max-width:640px){.pods{grid-template-columns:1fr}.pods > :last-child:nth-child(odd){width:auto;justify-self:stretch}}
+.pods-more{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:24px}
+.pods-more[hidden]{display:none}
+.pods-more .card.pod h3{font-size:15.5px}
+.pods-toggle{text-align:center;margin-top:32px}
+@media (max-width:1000px){.pods-more{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.pods-more{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -411,7 +417,21 @@ a.card.pod{text-decoration:none;color:inherit;display:block}
 <section id="podcasts">
   <div class="wrap">
     <div class="head"><h2 class="h2">Featured conversations</h2></div>
-    <div class="grid3 pods">
+    <div class="grid3 pods-top">
+      <a class="card pod" href="https://www.youtube.com/watch?v=wKYy9llegVU" target="_blank" rel="noopener">
+        <div class="thumb"><img src="img/pods/yt-wKYy9llegVU.jpg" alt="17. Glen Carlson | How To Earn Hundreds of Thousands of Dollars in Any Industry During Your 20s" loading="lazy"></div>
+        <h3>Driven Young</h3>
+      </a>
+      <a class="card pod" href="https://www.youtube.com/watch?v=aY7ZzusXd1E" target="_blank" rel="noopener">
+        <div class="thumb"><img src="img/pods/lean-marketing-allan-dib.jpg" alt="How to become a person of influence, with Allan Dib" loading="lazy"></div>
+        <h3>Lean Marketing with Allan Dib</h3>
+      </a>
+      <div class="card pod">
+        <div class="thumb"><img src="img/pods/business-addicts.jpg" alt="Business Addicts podcast artwork" loading="lazy"></div>
+        <h3>Business Addicts</h3>
+      </div>
+    </div>
+    <div class="pods-more" id="podsmore" hidden>
       <a class="card pod" href="https://www.youtube.com/watch?v=Ls0HAtEn6mw" target="_blank" rel="noopener">
         <div class="thumb"><img src="img/pods/yt-Ls0HAtEn6mw.jpg" alt="The Regenerative Journey Podcast | Episode #54 Glen Carlson (Video)" loading="lazy"></div>
         <h3>The Regenerative Journey with Charlie Arnott</h3>
@@ -432,22 +452,10 @@ a.card.pod{text-decoration:none;color:inherit;display:block}
         <div class="thumb"><img src="img/pods/yt-jlYuSVzA_x8.jpg" alt="037: KPI&#x27;s Glen Carlson on partnerships to reach $1m profit" loading="lazy"></div>
         <h3>Web Marketing That Works</h3>
       </a>
-      <a class="card pod" href="https://www.youtube.com/watch?v=wKYy9llegVU" target="_blank" rel="noopener">
-        <div class="thumb"><img src="img/pods/yt-wKYy9llegVU.jpg" alt="17. Glen Carlson | How To Earn Hundreds of Thousands of Dollars in Any Industry During Your 20s" loading="lazy"></div>
-        <h3>Driven Young</h3>
-      </a>
       <a class="card pod" href="https://www.youtube.com/watch?v=DTWuRq2Avd0" target="_blank" rel="noopener">
         <div class="thumb"><img src="img/pods/yt-BY0EFr27rt0.jpg" alt="How To Make A Dent In The Universe | Glen Carlson | TRH 30" loading="lazy"></div>
         <h3>The Rabbit Hole with Monty Hooke</h3>
       </a>
-      <a class="card pod" href="https://www.youtube.com/watch?v=aY7ZzusXd1E" target="_blank" rel="noopener">
-        <div class="thumb"><img src="img/pods/lean-marketing-allan-dib.jpg" alt="How to become a person of influence, with Allan Dib" loading="lazy"></div>
-        <h3>Lean Marketing with Allan Dib</h3>
-      </a>
-      <div class="card pod">
-        <div class="thumb"><img src="img/pods/business-addicts.jpg" alt="Business Addicts podcast artwork" loading="lazy"></div>
-        <h3>Business Addicts</h3>
-      </div>
       <div class="card pod">
         <div class="thumb"><img src="img/pods/savvy-dentist.jpg" alt="The Savvy Dentist podcast artwork" loading="lazy"></div>
         <h3>The Savvy Dentist</h3>
@@ -457,6 +465,7 @@ a.card.pod{text-decoration:none;color:inherit;display:block}
         <h3>How to nail your pitch, Dent webinar</h3>
       </div>
     </div>
+    <div class="pods-toggle"><button type="button" class="btn btn-line" id="podsbtn" aria-expanded="false" aria-controls="podsmore">More conversations</button></div>
   </div>
 </section>
 
@@ -622,5 +631,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIn
 els.forEach(function(e){if(e.hasAttribute('data-reveal'))io.observe(e);});
 })();</script>
 <script>(function(){var b=document.querySelector(".brand");if(!b)return;b.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});if(location.hash)history.replaceState(null,"",location.pathname+location.search);});})();</script>
+<script>(function(){var b=document.getElementById("podsbtn"),m=document.getElementById("podsmore");if(!b||!m)return;var n=m.children.length;
+function label(open){b.innerHTML=(open?"Show fewer":"More conversations ("+n+")")+' <span aria-hidden="true">'+(open?"&#8593;":"&#8595;")+'</span>';}
+label(false);b.addEventListener("click",function(){var open=m.hidden;m.hidden=!open;b.setAttribute("aria-expanded",String(open));label(open);if(!open)document.getElementById("podcasts").scrollIntoView({behavior:"smooth"});});})();</script>
 </body>
 </html>
