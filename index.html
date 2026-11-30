@@ -201,6 +201,11 @@ footer{padding:32px 0 48px;text-align:center;font-size:15.5px}
   .life-track .dup{display:none}
   .btn,.pod .thumb img{transition:none}
 }
+
+/* touch: swipeable strips, tap to pause */
+html.touch .press-band,html.touch .qrow,html.touch .life{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html.touch .press-band::-webkit-scrollbar,html.touch .qrow::-webkit-scrollbar,html.touch .life::-webkit-scrollbar{display:none}
+html.touch .press-track,html.touch .qtrack,html.touch .life-track{animation:none !important}
 </style>
 </head>
 <body>
@@ -488,5 +493,42 @@ footer{padding:32px 0 48px;text-align:center;font-size:15.5px}
 <footer>© 2026 Glen Carlson · Dent Global</footer>
 
 <script>(function(){var b=document.getElementById("mailbtn");if(!b)return;b.addEventListener("click",function(e){e.preventDefault();location.href="mai"+"lto:"+b.dataset.u+"@"+b.dataset.d+"?subject=Podcast%20or%20speaking%20invitation";});})();</script>
+<script>
+(function(){
+  if(!matchMedia('(hover: none)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('touch');
+  var rows=[['.press-band',1,40],['.qrow',-1,38],['.life',1,64]].map(function(r){
+    var el=document.querySelector(r[0]);if(!el)return null;
+    return {el:el,dir:r[1],speed:r[2],paused:false,pos:null};
+  }).filter(Boolean);
+  rows.forEach(function(r){
+    r.el.addEventListener('touchstart',function(){r.paused=true;},{passive:true});
+    r.el.addEventListener('scroll',function(){if(r.paused)r.pos=r.el.scrollLeft;},{passive:true});
+  });
+  document.addEventListener('touchstart',function(e){
+    rows.forEach(function(r){if(!r.el.contains(e.target))r.paused=false;});
+  },{passive:true});
+  var last=null;
+  function step(t){
+    var dt=last?Math.min((t-last)/1000,0.1):0;last=t;
+    rows.forEach(function(r){
+      var half=r.el.scrollWidth/2;if(half<=r.el.clientWidth)return;
+      if(r.pos===null)r.pos=r.dir>0?0:half;
+      if(!r.paused){
+        r.pos+=r.dir*r.speed*dt;
+        if(r.pos>=half)r.pos-=half;
+        if(r.pos<=0)r.pos+=half;
+        r.el.scrollLeft=r.pos;
+      }else{
+        if(r.el.scrollLeft>=half*1.5)r.el.scrollLeft-=half;
+        if(r.el.scrollLeft<=2)r.el.scrollLeft+=half;
+        r.pos=r.el.scrollLeft;
+      }
+    });
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+</script>
 </body>
 </html>
